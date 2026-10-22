@@ -1,0 +1,11 @@
+name: Testa o servidor MCP
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  protocol:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+      - run: bash scripts/prepare.sh
+      - run: .venv/bin/python -m unittest discover -s tests -v

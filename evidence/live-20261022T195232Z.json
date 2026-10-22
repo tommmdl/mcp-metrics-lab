@@ -1,0 +1,73 @@
+{
+  "started_at": "2026-10-22T19:52:28.474177+00:00",
+  "status": "failed",
+  "checks": [
+    {
+      "check": "backends-ready"
+    },
+    {
+      "check": "real-stdio-discovery",
+      "protocol": "2026-07-28",
+      "tools": [
+        "query_promql",
+        "list_alerts"
+      ]
+    },
+    {
+      "check": "real-mimir-query",
+      "result": {
+        "tenant": "tenant-a",
+        "query": "probe_success{job=\"notes-http\"}",
+        "observed_at": "2026-10-22T19:52:32.397876+00:00",
+        "samples": [
+          {
+            "metric": {
+              "__name__": "probe_success",
+              "endpoint": "healthz",
+              "instance": "http://notes-api.notes-lab.svc.cluster.local/healthz",
+              "job": "notes-http",
+              "tenant_origin": "a"
+            },
+            "value": [
+              1792698752.394,
+              "1"
+            ]
+          },
+          {
+            "metric": {
+              "__name__": "probe_success",
+              "endpoint": "readyz",
+              "instance": "http://notes-api.notes-lab.svc.cluster.local/readyz",
+              "job": "notes-http",
+              "tenant_origin": "a"
+            },
+            "value": [
+              1792698752.394,
+              "1"
+            ]
+          }
+        ],
+        "total_samples": 2,
+        "truncated": false,
+        "no_data": false
+      }
+    },
+    {
+      "check": "real-prometheus-alerts",
+      "result": {
+        "source": "dedicated Prometheus A",
+        "state": "all",
+        "alerts": [],
+        "total_alerts": 0,
+        "truncated": false,
+        "observed_at": "2026-10-22T19:52:32.700248+00:00"
+      }
+    },
+    {
+      "check": "unlisted-query-rejected",
+      "is_error": true
+    }
+  ],
+  "failure": "ExceptionGroup('unhandled errors in a TaskGroup', [ExceptionGroup('unhandled errors in a TaskGroup', [AssertionError('AssertionError()')])])",
+  "finished_at": "2026-10-22T19:52:32.964488+00:00"
+}

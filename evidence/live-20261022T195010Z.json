@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-10-22T19:50:04.088748+00:00",
+  "status": "failed",
+  "checks": [
+    {
+      "check": "real-stdio-discovery",
+      "protocol": "2026-07-28",
+      "tools": [
+        "query_promql",
+        "list_alerts"
+      ]
+    }
+  ],
+  "failure": "ExceptionGroup('unhandled errors in a TaskGroup', [ExceptionGroup('unhandled errors in a TaskGroup', [AssertionError()])])",
+  "finished_at": "2026-10-22T19:50:10.649329+00:00"
+}

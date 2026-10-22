@@ -1,0 +1,7 @@
+{
+  "findings": [
+    {"stage": "first-live-test", "finding": "Backend tool returned an unavailable/invalid-data error; exact transient cause was not captured", "change": "Add bounded readiness checks before MCP calls. Retain the failed report."},
+    {"stage": "structured-output", "finding": "A bare dict return was emitted as text; forcing structured output on a bare dict caused SDK registration failure", "change": "Use explicit Pydantic result types and structured_output=True."},
+    {"stage": "tenant-negative-test", "finding": "SDK ignored an unknown tenant argument; backend still queried the fixed tenant, but the rejection check failed", "change": "Reserve the tenant argument and explicitly reject any supplied override."}
+  ]
+}
